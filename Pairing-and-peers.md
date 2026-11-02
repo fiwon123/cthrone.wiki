@@ -1,5 +1,11 @@
 # Pairing and peers
 
+## ⚡ In a hurry
+
+The default needs **nothing to copy**: each device proves its own key, and the
+two screens show the same six-digit code at first contact. `cthrone peers` lists
+what this device trusts; `cthrone peers forget <name>` is the way back.
+
 Every session is authenticated by exactly one credential: **this device's
 ed25519 key**, unless you name a shared secret.
 
@@ -43,3 +49,7 @@ cannot be mixed: a peer speaking the other one is refused, never downgraded.
 
 A `token` file left by v0.6.0 in the configuration directory is **not** read on
 its own. The app tells you it is there and offers to delete it.
+
+---
+
+<sub>🚀 **Previous:** [Host and connect](Host-and-connect) · 🏠 [Home](Home) · **Next:** [Send a file](Send-a-file) 📎</sub>

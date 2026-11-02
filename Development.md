@@ -1,5 +1,14 @@
 # Development
 
+## ⚡ In a hurry
+
+```bash
+git clone https://github.com/fiwon123/cthrone && cd cthrone
+make check
+```
+
+No Docker needed: a host Go toolchain is enough. The sandbox is an option.
+
 ## Prerequisites
 
 Either of these works:
@@ -60,3 +69,7 @@ gh workflow run release.yml --ref main -f version=vX.Y.Z
 
 It runs `make check` first. Publishing the draft by hand creates the tag; the
 workflow never pushes one.
+
+---
+
+<sub>🧪 **Previous:** [Verifying on real hardware](Verifying-on-real-hardware) · 🏠 [Home](Home) · **Next:** [Home](Home) 🏠</sub>

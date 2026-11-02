@@ -1,40 +1,103 @@
-# cthrone
+<div align="center">
 
-Two devices that need to exchange a message — a phone and a laptop, a sensor and
-a workstation — normally need an account, a hosted server, or a GUI. cthrone
-needs none of those: start it on one device, connect from the other, and type.
+# 💬 cthrone
 
-- **Nothing to install in the middle.** One binary is the server and the client.
-- **Encrypted and authenticated by default.** No anonymous mode, no plaintext.
-- **A room, not a pair.** Every device that joins a host sees the others, with
-  the sender named.
-- **Terminal and app.** The same code builds a CLI and a Fyne GUI for the
-  desktop and for Android.
+**Chat from one device to another** — terminal, desktop window, or phone.<br>
+No account, no server, no cloud. One device hosts, the others connect, and every
+session is sealed end to end.
 
-## The three transports
+![Go](https://img.shields.io/badge/Go-1.26-00ADD8?logo=go&logoColor=white)
+![License](https://img.shields.io/badge/license-MIT-22c55e)
+![Release](https://img.shields.io/github/v/release/fiwon123/cthrone?sort=semver&color=blue)
+![Platforms](https://img.shields.io/badge/runs%20on-linux%20%7C%20windows%20%7C%20macOS%20%7C%20android-8b5cf6)
 
-| Transport | What it needs | Where it works |
-|---|---|---|
-| **websocket** (default) | nothing but the two binaries | the same network |
-| **NATS** | a broker both can reach | across networks, if a broker exists |
-| **Bluetooth** | a radio, no network at all | Linux, and Windows (compiled, never run — [#224](https://github.com/fiwon123/cthrone/issues/224)) |
+</div>
 
-## Start here
+---
 
-- [Host and connect](Host-and-connect) — the first two commands.
-- [Pairing and peers](Pairing-and-peers) — the six-digit code, and how to undo a
-  pairing.
-- [Send a file](Send-a-file) — what the other side receives.
-- [Troubleshooting](Troubleshooting) — the failures people actually hit.
+## 🚀 Start in thirty seconds
 
-## What is not proven
+```bash
+# on the device that serves
+cthrone host
 
-This project says what it verified. Three claims currently rest on hardware
-nobody has run:
+# on the other one, with the address the host printed
+cthrone connect 192.168.1.5
+```
 
-- the **Windows** Bluetooth transport ([#224](https://github.com/fiwon123/cthrone/issues/224));
-- the **Android app** on a device, and its radio ([#155](https://github.com/fiwon123/cthrone/issues/155), [#206](https://github.com/fiwon123/cthrone/issues/206));
-- a **rendered GUI frame** under the native driver.
+Both screens show a **six-digit code** the first time — 👀 compare them, accept
+on the host, and type. That is the whole setup.
 
-If you can run any of those, [CONTRIBUTING](https://github.com/fiwon123/cthrone/blob/dev/CONTRIBUTING.md)
-explains what would help most.
+> 🖥️ Prefer a window? Run `cthrone_gui`, or `cthrone ui` from the CLI build.
+> 📱 On a phone, install the APK and use the Setup tab.
+
+## 🗺️ How it fits together
+
+```mermaid
+flowchart LR
+    T["💻 terminal"]
+    W["🖥️ window"]
+    P["📱 phone"]
+
+    T --> S
+    W --> S
+    P --> S
+
+    S{{"🔒 sealed session<br/>X25519 · AES-256-GCM"}}
+    S --> R["💬 room<br/>the host relays to<br/>every other device"]
+```
+
+The transport is a flag — **websocket** (default), **NATS** (a broker) or
+**Bluetooth** (no network at all). Everything above it is the same code, so the
+chat behaves the same whichever you pick.
+
+## 🎯 Pick your path
+
+| I want to… | Go here |
+|---|---|
+| 💬 **chat right now** | [Host and connect](Host-and-connect) — two commands |
+| 🔑 **understand the code both screens show** | [Pairing and peers](Pairing-and-peers) |
+| 📎 **send a picture, a file or a voice note** | [Send a file](Send-a-file) |
+| 🎞️ **play a GIF or a video** | [Video in the app](Video-in-the-app) |
+| 📶 **chat with no network at all** | [Bluetooth](Bluetooth) |
+| 🛰️ **chat across two networks** | [NATS](NATS) · [Across networks](Finding-devices-across-networks) |
+| 🚑 **fix something** | [Troubleshooting](Troubleshooting) |
+| 🔒 **know what is protected** | [Security model](Security-model) |
+| 🧪 **help prove what is unproven** | [Verifying on real hardware](Verifying-on-real-hardware) |
+| 🛠️ **build or change it** | [Development](Development) |
+
+## 📊 What works, where
+
+| | Terminal | Window | Phone |
+|---|:---:|:---:|:---:|
+| **websocket** (default) | ✅ | ✅ | ✅ |
+| **NATS** (needs a broker) | ✅ | ✅ | ✅ |
+| **Bluetooth** (no network) | ✅ Linux | ✅ Linux | ❌ not yet ([#206](https://github.com/fiwon123/cthrone/issues/206)) |
+| **files** | ❌ text only | ✅ | ✅ |
+| **audio (WAV/MP3)** | ❌ | ✅ | ✅ |
+| **animated GIF** | ❌ | ✅ | ✅ |
+| **video (MP4/H.264)** | ❌ | ❌ needs a codec ([#389](https://github.com/fiwon123/cthrone/issues/389)) | ❌ |
+
+## 🧪 What is proven, and what is not
+
+This project says what it verified. ❌ means *nobody has run it*, not *it is
+broken*:
+
+| Claim | State |
+|---|---|
+| the app, the transports and the security model | ✅ tested on every change |
+| audio (WAV/MP3) with a waveform and a seek bar | ⚠️ tested, not **heard** on a phone |
+| an animated GIF playing in its row | ⚠️ tested, not seen on a phone |
+| the **Bluetooth radio on Windows** | ❌ [#224](https://github.com/fiwon123/cthrone/issues/224) |
+| the **phone app** on a device, and its radio | ❌ [#155](https://github.com/fiwon123/cthrone/issues/155), [#206](https://github.com/fiwon123/cthrone/issues/206) |
+| **video (MP4/H.264)** | ❌ needs a codec — [#389](https://github.com/fiwon123/cthrone/issues/389) |
+
+If you own one of the ❌ rows, **[Verifying on real hardware](Verifying-on-real-hardware)**
+has the steps and the issue to report on. "It worked" is an answer.
+
+---
+
+<sub>📦 [Releases](https://github.com/fiwon123/cthrone/releases) ·
+🐛 [Issues](https://github.com/fiwon123/cthrone/issues) ·
+🗺️ [Roadmap board](https://github.com/users/fiwon123/projects/7) ·
+🤝 [Contributing](https://github.com/fiwon123/cthrone/blob/dev/CONTRIBUTING.md)</sub>

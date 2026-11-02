@@ -1,5 +1,15 @@
 # NATS
 
+## ⚡ In a hurry
+
+```bash
+docker compose up -d nats                    # a broker on 127.0.0.1:4222
+cthrone host --nats                          # one device
+cthrone connect --nats --nats-url nats://192.168.1.5:4222   # the other
+```
+
+Both devices need the broker, not each other.
+
 Both devices talk to a broker, so they do not need to see each other directly.
 This is the transport that crosses subnets when a broker is reachable.
 
@@ -33,3 +43,7 @@ conversation does not outlive the session it happened in.
 There is no host to ask on a first contact: a subject has no single person
 behind it. A first contact on NATS is therefore pinned without a prompt, and the
 handshake version still gates the two credential models.
+
+---
+
+<sub>📶 **Previous:** [Bluetooth](Bluetooth) · 🏠 [Home](Home) · **Next:** [Across networks](Finding-devices-across-networks) 🌐</sub>

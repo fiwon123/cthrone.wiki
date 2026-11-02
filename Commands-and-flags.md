@@ -1,5 +1,10 @@
 # Commands and flags
 
+## ⚡ In a hurry
+
+`cthrone --help` lists every command; `cthrone <verb> --help` lists its flags.
+The flags below are persistent — they work on every command.
+
 ## Commands
 
 | Command | What it does |
@@ -14,6 +19,10 @@
 | `cthrone update --check` | ask the public release list whether a newer version exists; names the archive for this platform and exits 0 either way — non-zero only when the check could not be made |
 | `cthrone update --install [--to <tag>]` | replace this binary with the one from the newest published release, or the one named by `--to`; the download is verified against the release's `checksums.txt` first, and the binary it replaces is kept as `<name>.previous` |
 | `cthrone update --revert` | put the previous binary back, without a network call |
+
+The **`cthrone_gui`** binary in the GUI archive is the window itself: double-click
+it to open the app. It ignores arguments — `cthrone_gui ui` also opens it, so an
+older instruction still works — because a window has no subcommands.
 
 ## Flags
 
@@ -44,3 +53,7 @@
 
 `--token` on the command line is visible in the process list; the environment or
 a file is the safer place for it.
+
+---
+
+<sub>🌐 **Previous:** [Across networks](Finding-devices-across-networks) · 🏠 [Home](Home) · **Next:** [Troubleshooting](Troubleshooting) 🚑</sub>
